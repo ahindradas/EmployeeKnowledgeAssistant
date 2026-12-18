@@ -1,0 +1,9 @@
+# Secrets and generated data
+.env*
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/uploaded_docs/*
+!data/uploaded_docs/.gitkeep
+.streamlit/secrets.toml
