@@ -6,4 +6,6 @@ __pycache__/
 venv/
 data/uploaded_docs/*
 !data/uploaded_docs/.gitkeep
-.streamlit/secrets.toml
+.streamlit/config.toml
+tests/
+*init*.py
