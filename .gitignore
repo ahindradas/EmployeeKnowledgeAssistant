@@ -9,3 +9,4 @@ data/uploaded_docs/*
 .streamlit/config.toml
 tests/
 *init*.py
+vectorstore/*
