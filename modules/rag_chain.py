@@ -82,8 +82,13 @@ def answer_question(question, search_query, history, documents, with_sources=Fal
     ))
     system = """You are an Employee Knowledge Assistant.
                 Answer strictly from the provided document text. Cover the relevant information,
-                including important conditions and exceptions. If the answer is unavailable, say:
+                including important conditions and exceptions. A passing mention of a subject does not
+                answer a broader policy or process question (for example, a leave-payout sentence that
+                mentions termination is not a complete termination policy). If only a related detail is
+                available, clearly say the full policy was not found and label the detail as limited.
+                If the answer is unavailable, say:
                 "I couldn't find that in the available documents." Do not guess or add numbered citations.
+                Always finish complete sentences; never return a sentence fragment.
                 After the answer, add one internal tracking line in this exact format:
                 SOURCE_FILES: filename.txt | filename.pdf
                 List only exact filenames from the supplied documents that directly support the answer.
@@ -110,9 +115,15 @@ def answer_question(question, search_query, history, documents, with_sources=Fal
         extracted = _extractive_fallback(question, documents)
         if extracted:
             answer = extracted
+            # Compare whitespace-normalized text because PDF line wrapping differs
+            # from the sentence text returned by the fallback.
             used_documents = [
                 doc for doc in documents
-                if any(sentence.strip() in doc.page_content for sentence in re.split(r"(?<=[.!?])\s+", extracted))
+                if any(
+                    re.sub(r"\s+", " ", sentence).strip().casefold()
+                    in re.sub(r"\s+", " ", doc.page_content).strip().casefold()
+                    for sentence in re.split(r"(?<=[.!?])\s+", extracted)
+                )
             ]
     return (answer, used_documents) if with_sources else answer
 
@@ -121,9 +132,16 @@ def _extractive_fallback(question, documents):
     # Answer simple definition/count questions from matching cited sentences.
     is_definition = bool(re.match(r"\s*(?:what\s+is|what's|who\s+is|define)\b", question, re.IGNORECASE))
     is_count = bool(re.search(r"\b(?:how many|what number|number of)\b", question, re.IGNORECASE))
-    is_termination = bool(re.search(r"\b(?:cause|reason|remove|removal|fired|dismissal|dismissed|termination|terminate|terminated|let go)\b", question, re.IGNORECASE))
-    if not (is_definition or is_count or is_termination):
+    if not (is_definition or is_count):
         return None
+
+    # For definition questions, require the requested subject to be the thing
+    # defined; a sentence that only mentions the subject is not enough.
+    definition_subject = re.sub(
+        r"^\s*(?:what\s+is|what's|who\s+is|define)\s+(?:the\s+)?", "", question, flags=re.IGNORECASE
+    ).strip(" ?.!\t\n")
+    subject_terms = re.findall(r"[a-z0-9]+", definition_subject.lower())
+    subject_pattern = r"\b" + r"\s+".join(re.escape(term) for term in subject_terms) + r"\b"
 
     ignored = {
         "a", "an", "and", "are", "as", "at", "be", "by", "does", "do", "for",
@@ -132,14 +150,15 @@ def _extractive_fallback(question, documents):
     }
     terms = set(re.findall(r"[a-z0-9]+", question.lower())) - ignored
     terms = {term[:-1] if term.endswith("s") and not term.endswith("ss") and len(term) > 3 else term for term in terms}
-    if is_termination:
-        terms = {"termination", "misconduct", "warning", "inquiry", "theft", "fraud", "violence", "harassment", "bribery", "safety", "falsification", "disclosure"}
     if not terms:
         return None
 
     matches = []
     for doc in documents:
-        sentences = re.split(r"(?<=[.!?])\s+|\n+", doc.page_content)
+        # PDF extraction often inserts a newline in the middle of a sentence.
+        # Join wrapped lines first, but keep blank lines as paragraph boundaries.
+        normalized_text = re.sub(r"(?<!\n)\n(?!\n)", " ", doc.page_content)
+        sentences = re.split(r"(?<=[.!?])\s+|\n{2,}", normalized_text)
         for sentence in sentences:
             words = set(re.findall(r"[a-z0-9]+", sentence.lower()))
             words = {word[:-1] if word.endswith("s") and not word.endswith("ss") and len(word) > 3 else word for word in words}
@@ -148,9 +167,9 @@ def _extractive_fallback(question, documents):
                 continue
             if is_definition and not re.search(r"\b(?:is|are|means|refers to|stands for|is used for|is designed to)\b", sentence, re.IGNORECASE):
                 continue
-            if is_count and not re.search(r"\d", sentence):
+            if is_definition and (not subject_terms or not re.search(subject_pattern, sentence, re.IGNORECASE)):
                 continue
-            if is_termination and not re.search(r"\b(?:termination|misconduct|warning|inquiry|theft|fraud|violence|harassment|bribery|falsification|disclosure)\b", sentence, re.IGNORECASE):
+            if is_count and not re.search(r"\d", sentence):
                 continue
             matches.append((overlap, sentence.strip()))
 

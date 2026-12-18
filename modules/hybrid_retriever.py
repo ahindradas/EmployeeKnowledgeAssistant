@@ -4,8 +4,6 @@ from collections import defaultdict
 from rank_bm25 import BM25Okapi
 from modules.embedder import get_vectorstore
 
-_MIN_VECTOR_RELEVANCE = 0.25
-
 _STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
     "for", "from", "how", "i", "in", "is", "it", "of", "on", "or", "the",
@@ -39,11 +37,10 @@ class HybridRetriever:
         search_query = query
         scores = defaultdict(float)
         docs_by_id = {}
-        vector_hits = self.vectorstore.similarity_search_with_relevance_scores(search_query, k=self.candidate_k)
-        for rank, (doc, relevance) in enumerate(vector_hits, 1):
-            # Treat weak vector matches as a miss so the app can try LLM expansion.
-            if relevance < _MIN_VECTOR_RELEVANCE:
-                continue
+        # Chroma returns candidates in similarity order. Raw distance/relevance
+        # scores vary by embedding and metric, so combine ranked lists with RRF.
+        vector_hits = self.vectorstore.similarity_search(search_query, k=self.candidate_k)
+        for rank, doc in enumerate(vector_hits, 1):
             key = _chunk_id(doc)
             docs_by_id[key] = doc
             scores[key] += 1 / (60 + rank)
