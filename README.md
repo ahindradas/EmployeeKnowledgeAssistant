@@ -115,7 +115,6 @@ Check `tesseract --version` and confirm `TESSERACT_CMD` points to the installed 
 | `modules/memory.py` | Per-chat LangGraph memory |
 | `vectorstores/chroma/` | Local provider-specific indexes, created during indexing |
 | `requirements.txt` | Python package dependencies |
-
 | `.env.example` | Sample Environment File.Rename this file to .env at the time of execution |
 | `Sample_Input_Documents/` | This folder contains sample input file in .txt,.pdf and .docx format |
 | `EmployeeKnowledgeAssistant Demo.mp4` | Application Demo |
