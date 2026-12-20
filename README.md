@@ -35,8 +35,8 @@ Already `.env.example` added in project folder.
 Renamed `.env.example` to `.env` in the project folder, beside `requirements.txt`. Add the key for the provider you plan to use:
 
 ```dotenv
-OPENAI_API_KEY=your_openai_api_key_here
-GEMINI_API_KEY=your_gemini_api_key_here
+OPENAI_API_KEY=Enter_your_openai_key_here_without_quotes
+GEMINI_API_KEY=Enter_your_gemini_key_here_without_quotes
 ```
 
 Replace the example values with your own keys. You can include only the key you need. Do not add quotation marks, and do not share or commit your `.env` file. The app defaults to OpenAI; you can select Gemini in the sidebar when its key is set.
