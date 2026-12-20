@@ -1,0 +1,27 @@
+APEXCORP TECHNOLOGIES - CODE OF CONDUCT
+Document ID: POL-ETH-001 | Version: 3.2 | Effective Date: January 1, 2026
+
+1. CORE PRINCIPLES
+ApexCorp Technologies is committed to conducting business with integrity, fairness, transparency, and respect. Every employee, contractor, officer, and board member must uphold these standards in all internal and external interactions.
+
+2. RESPECTFUL WORKPLACE AND ANTI-HARASSMENT
+ApexCorp maintains a strict zero-tolerance policy toward discrimination, bullying, or harassment based on race, color, religion, gender, sexual orientation, age, disability, national origin, or veteran status. All workplace decisions—including hiring, promotion, and compensation—are strictly merit-based.
+
+3. CONFLICTS OF INTEREST
+Employees must avoid situations where personal, financial, or family interests interfere—or appear to interfere—with ApexCorp's best interests.
+- Outside employment or advisory roles with a competitor, vendor, or customer require prior written disclosure to Legal and HR.
+- Employees must not supervise or influence compensation for a close relative or domestic partner.
+
+4. GIFTS, HOSPITALITY, AND ANTI-BRIBERY
+- Employees may not offer or accept bribes, kickbacks, or improper payments of any kind.
+- Business gifts or hospitality from vendors or clients must not exceed $50 in fair market value per instance and $150 annually from any single source.
+- Any gift valued above $25 must be logged in the Compliance Gift Register within 7 days. Cash or cash equivalents (including gift cards) are strictly prohibited.
+
+5. CONFIDENTIALITY AND INTELLECTUAL PROPERTY
+- Proprietary code, customer lists, pricing models, roadmap documents, and employee records are confidential ApexCorp assets.
+- Never share confidential company data on public AI tools, personal email accounts, or unapproved cloud drives.
+- All inventions, code, and work product created during employment within the scope of ApexCorp business belong to ApexCorp Technologies.
+
+6. REPORTING CONCERNS AND NON-RETALIATION
+Employees are encouraged to report suspected policy violations promptly to their manager, People Operations, Legal, or anonymously via the Ethics Hotline (ethics@apexcorp.internal or +1-800-555-0199).
+ApexCorp strictly prohibits retaliation against anyone who raises a concern in good faith.

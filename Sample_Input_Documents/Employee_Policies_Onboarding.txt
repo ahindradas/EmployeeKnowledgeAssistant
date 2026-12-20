@@ -1,0 +1,25 @@
+APEXCORP TECHNOLOGIES - EMPLOYEE POLICIES & ONBOARDING GUIDE
+Document ID: POL-HR-003 | Effective Date: January 1, 2026 | Owner: People Operations
+
+1. ONBOARDING & EQUIPMENT PROVISIONING
+- New hires receive a company-managed laptop (MacBook Pro or ThinkPad X1 Carbon), power adapter, and YubiKey security token during Week 1.
+- Physical office access badges are issued at reception on Day 1 after photo verification. Lost badges must be reported to Workplace Security within 2 hours; replacement carries no fee for the first loss and a $25 administrative fee for subsequent losses.
+
+2. MANDATORY COMPLIANCE TRAINING
+All new employees must complete the following trainings within 30 calendar days of their start date:
+- Security Awareness & Phishing Prevention
+- Workplace Respect & Anti-Harassment
+- Code of Conduct & Data Privacy (GDPR/SOC2 Basics)
+Failure to complete mandatory training within 45 days may result in temporary suspension of non-essential system access until completed.
+
+3. EMPLOYEE REFERRAL PROGRAM
+ApexCorp rewards employees who refer qualified full-time candidates hired into open roles:
+- Engineering, Product, and Data Science roles: $3,000 bonus
+- All other full-time corporate roles: $2,000 bonus
+- Payout schedule: Paid in full after the referred employee successfully completes their 90-day probation period.
+- Managers may not receive a referral bonus for candidates hired directly into their own reporting chain.
+
+4. INTERNAL MOBILITY AND TRANSFERS
+- Employees in good performance standing ("Meets Expectations" or higher) are eligible to apply for internal role transfers after completing 12 months in their current role.
+- Candidates must notify their current manager prior to scheduling final-round interviews with the hiring team.
+- Notice period for internal transitions is typically 3 to 4 weeks to ensure smooth knowledge transfer.
