@@ -31,8 +31,8 @@ python -m pip install -r requirements.txt
 The environment keeps this project's Python packages separate from other projects. Package installation may take several minutes, and the cross-encoder model downloads the first time it is used.
 
 ## 4. Add an API key
-
-Create a file named `.env` in the project folder, beside `requirements.txt`. Add the key for the provider you plan to use:
+Already `.env.example` added in project folder.
+Renamed `.env.example` to `.env` in the project folder, beside `requirements.txt`. Add the key for the provider you plan to use:
 
 ```dotenv
 OPENAI_API_KEY=your_openai_api_key_here
@@ -115,3 +115,10 @@ Check `tesseract --version` and confirm `TESSERACT_CMD` points to the installed 
 | `modules/memory.py` | Per-chat LangGraph memory |
 | `vectorstores/chroma/` | Local provider-specific indexes, created during indexing |
 | `requirements.txt` | Python package dependencies |
+
+| `.env.example` | Sample Environment File.Rename this file to .env at the time of execution |
+| `Sample_Input_Documents/` | This folder contains sample input file in .txt,.pdf and .docx format |
+| `EmployeeKnowledgeAssistant Demo.mp4` | Application Demo |
+| `EmployeeKnowledgeAssistant Technical Walkthrough` | Technical Presentation |
+
+
